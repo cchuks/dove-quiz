@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dove | Made For Me</title>
+
+<style>
+:root{
+  --blue:#003A8F;
+  --gold:#C9A24D;
+  --sky:#EAF4FB;
+  --dark:#1F2A37;
+  --light:#F7F9FC;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:"Helvetica Neue",Arial,sans-serif;
+  background:linear-gradient(to bottom,#fff,var(--sky));
+  animation:fadeIn .8s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+
+.container{
+  max-width:480px;
+  margin:auto;
+  padding:24px;
+}
+
+.logo{text-align:center;margin:16px 0}
+.logo img{width:110px}
+
+.card{
+  background:#fff;
+  border-radius:18px;
+  padding:24px;
+  box-shadow:0 12px 30px rgba(0,0,0,.08);
+  animation:slideUp .5s ease;
+}
+
+@keyframes slideUp{
+  from{transform:translateY(20px);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+
+.hidden{display:none}
+
+h1{text-align:center;color:var(--blue)}
+h1 span{color:var(--gold)}
+
+p{text-align:center;line-height:1.6}
+
+.question{margin-bottom:22px}
+
+.question h3{
+  font-size:16px;
+  margin-bottom:10px;
+}
+
+.option{
+  background:var(--light);
+  padding:14px;
+  border-radius:14px;
+  margin-bottom:10px;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.option:hover{transform:scale(1.02)}
+.option.selected{
+  background:var(--sky);
+  border:2px solid var(--blue);
+}
+
+button{
+  width:100%;
+  padding:14px;
+  border-radius:30px;
+  border:none;
+  background:var(--blue);
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+  transition:.25s;
+}
+
+button:hover{transform:scale(1.03)}
+button:active{transform:scale(.97)}
+
+.secondary{background:var(--gold);margin-top:10px}
+
+.footer{
+  text-align:center;
+  font-size:12px;
+  opacity:.6;
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- LOGO -->
+<div class="logo">
+  <!-- 🔴 CHANGE: replace with official Dove logo path -->
+  <img src="dove-logo.png" alt="Dove">
+</div>
+
+<!-- INTRO -->
+<div id="intro" class="card">
+  <h1>MADE <span>FOR ME</span></h1>
+  <p>You’re unique. Your care should be too.<br>Let’s find your Dove Roll-On match.</p>
+  <button onclick="goProfile()">Discover My Dove Match</button>
+</div>
+
+<!-- PROFILE -->
+<div id="profile" class="card hidden">
+  <div class="question">
+    <h3>Your Sex</h3>
+    <div class="option" onclick="selectProfile('sex','Female',this)">Female</div>
+    <div class="option" onclick="selectProfile('sex','Male',this)">Male</div>
+  </div>
+
+  <div class="question">
+    <h3>Your Age Range</h3>
+    <div class="option" onclick="selectProfile('age','18–24',this)">18–24</div>
+    <div class="option" onclick="selectProfile('age','25–34',this)">25–34</div>
+    <div class="option" onclick="selectProfile('age','35–44',this)">35–44</div>
+    <div class="option" onclick="selectProfile('age','45+',this)">45+</div>
+  </div>
+
+  <button onclick="goQuiz()">Continue</button>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="card hidden">
+
+  <div class="question">
+    <h3>How do you usually start your day?</h3>
+    <div class="option" onclick="answer('calm',this)">Calm & intentional</div>
+    <div class="option" onclick="answer('active',this)">On the go</div>
+    <div class="option" onclick="answer('fresh',this)">Fresh & upbeat</div>
+    <div class="option" onclick="answer('confident',this)">Ready for anything</div>
+  </div>
+
+  <div class="question">
+    <h3>What matters most in a roll-on?</h3>
+    <div class="option" onclick="answer('care',this)">Gentle skin care</div>
+    <div class="option" onclick="answer('dry',this)">Strong sweat protection</div>
+    <div class="option" onclick="answer('scent',this)">Mood-lifting scent</div>
+    <div class="option" onclick="answer('appearance',this)">Protecting my clothes</div>
+  </div>
+
+  <div class="question">
+    <h3>Which best describes you?</h3>
+    <div class="option" onclick="answer('thoughtful',this)">Thoughtful</div>
+    <div class="option" onclick="answer('sporty',this)">Active</div>
+    <div class="option" onclick="answer('playful',this)">Playful</div>
+    <div class="option" onclick="answer('refined',this)">Refined</div>
+  </div>
+
+  <div class="question">
+    <h3>Confidence means…</h3>
+    <div class="option" onclick="answer('skin',this)">Feeling good in my skin</div>
+    <div class="option" onclick="answer('endurance',this)">Lasting through the day</div>
+    <div class="option" onclick="answer('freshness',this)">Smelling fresh always</div>
+    <div class="option" onclick="answer('polished',this)">Looking put-together</div>
+  </div>
+
+  <button onclick="showResult()">See My Match</button>
+</div>
+
+<!-- RESULT -->
+<div id="result" class="card hidden">
+  <h2>Your Dove Match 💙</h2>
+  <p><strong>Best Match:</strong><br><span id="primary"></span></p>
+  <p><strong>Also Try:</strong><br><span id="secondary"></span></p>
+  <button class="secondary">Collect Your Sample</button>
+</div>
+
+<div class="footer">
+  Personal care, personalized for you.
+</div>
+
+</div>
+
+<script>
+// 🔴 CHANGE THIS: Paste your Google Apps Script Web App URL here
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxwNL5UjcYmHVxA4ILSWW8OQh8DIYGw8HlK-Dv5xOvSgXc_sFTFJpsk1uGUWsSoL9tI/exec";
+
+// STATE
+let profile = { sex:"", age:"" };
+let answers = { q1:"", q2:"", q3:"", q4:"" };
+let score = { care:0, fresh:0, active:0, polished:0 };
+
+// NAVIGATION
+function goProfile(){
+  intro.classList.add("hidden");
+  profileDiv.classList.remove("hidden");
+}
+
+function goQuiz(){
+  profileDiv.classList.add("hidden");
+  quizDiv.classList.remove("hidden");
+}
+
+// PROFILE SELECTION
+function selectProfile(type,value,el){
+  profile[type]=value;
+  el.parentElement.querySelectorAll(".option").forEach(o=>o.classList.remove("selected"));
+  el.classList.add("selected");
+}
+
+// QUIZ ANSWERS
+function answer(type,el){
+  el.parentElement.querySelectorAll(".option").forEach(o=>o.classList.remove("selected"));
+  el.classList.add("selected");
+
+  if(["care","skin","thoughtful"].includes(type)) score.care++;
+  if(["fresh","scent","freshness"].includes(type)) score.fresh++;
+  if(["active","sporty","endurance"].includes(type)) score.active++;
+  if(["appearance","refined","polished"].includes(type)) score.polished++;
+}
+
+// RESULT + DATA SEND
+function showResult(){
+  let primary="", secondary="", trait="";
+
+  if(profile.sex==="Female"){
+    if(score.care >= score.fresh){
+      primary="Dove Even Tone Roll-On";
+      secondary="Dove Original Roll-On";
+      trait="Care";
+    } else {
+      primary="Dove Go Fresh Cucumber & Green Tea";
+      secondary="Dove Go Fresh Grapefruit";
+      trait="Fresh";
+    }
+  } else {
+    if(score.active >= score.polished){
+      primary="Dove Men+Care Extra Fresh";
+      secondary="Dove Men+Care Clean";
+      trait="Active";
+    } else {
+      primary="Dove Men+Care Invisible Dry";
+      secondary="Dove Men+Care Clean";
+      trait="Polished";
+    }
+  }
+
+  sendToGoogleSheet(primary, secondary, trait);
+
+  quizDiv.classList.add("hidden");
+  resultDiv.classList.remove("hidden");
+
+  primaryEl.innerText = primary;
+  secondaryEl.innerText = secondary;
+}
+
+// GOOGLE SHEET SUBMISSION
+function sendToGoogleSheet(primary, secondary, trait){
+  fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      sex: profile.sex,
+      age: profile.age,
+      trait: trait,
+      primary: primary,
+      secondary: secondary,
+      device: /Mobi/.test(navigator.userAgent) ? "Mobile" : "Tablet",
+      location: "Activation Point"
+    })
+  });
+}
+
+// ELEMENTS
+const intro = document.getElementById("intro");
+const profileDiv = document.getElementById("profile");
+const quizDiv = document.getElementById("quiz");
+const resultDiv = document.getElementById("result");
+const primaryEl = document.getElementById("primary");
+const secondaryEl = document.getElementById("secondary");
+</script>
+
+</body>
+</html>
